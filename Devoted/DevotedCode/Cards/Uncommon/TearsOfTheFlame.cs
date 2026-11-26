@@ -18,7 +18,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
 [Pool(typeof(DevotedCardPool))]
-public class TearsOfTheFlame() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class TearsOfTheFlame() : DevotedCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
       
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceEnergyPower>(2M), new HpLossVar(4M)];
@@ -32,7 +32,7 @@ public class TearsOfTheFlame() : DevotedCard(1, CardType.Skill, CardRarity.Uncom
     {
         TearsOfTheFlame cardSource = this;
         PenanceEnergyPower vigorPower = await PowerCmd.Apply<PenanceEnergyPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["PenanceEnergyPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
-        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars.HpLoss.BaseValue,  ValueProp.Unpowered | ValueProp.Move, (CardModel) cardSource);
+        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars.HpLoss.BaseValue, ValueProp.Unpowered | ValueProp.Move, (CardModel) cardSource, cardPlay);
     }
 
 

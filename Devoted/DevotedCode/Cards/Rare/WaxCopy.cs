@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -34,7 +34,7 @@ public class WaxCopy() : DevotedCard(1, CardType.Skill, CardRarity.Rare, TargetT
         var cards = await CardSelectCmd.FromHand(choiceContext, 
             source.Owner, 
             new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, source.DynamicVars.Repeat.IntValue), 
-            (Func<CardModel, bool>) IsValidWaxTarget, 
+            (Func<CardModel, bool>) Waxed.IsValidWaxTarget, 
             (AbstractModel) source);
         
         
@@ -44,19 +44,14 @@ public class WaxCopy() : DevotedCard(1, CardType.Skill, CardRarity.Rare, TargetT
             for (int i = 0; i < source.DynamicVars.Cards.IntValue; i++)
             {
                 var clone = card.CreateClone();
-                CardCmd.ApplyKeyword(clone, MyCustomEnums.Waxed);
+                Waxed.Apply(clone);
                 await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, card.Owner);
             }
 
         }
 
     }
-    
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
     
     protected override void OnUpgrade()
     {

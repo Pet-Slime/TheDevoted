@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -19,6 +19,22 @@ public class Waxed
     
 
     
+    // Common eligibility rules; selection-specific Unplayable restrictions remain opt-in.
+    public static bool IsValidWaxTarget(CardModel card) =>
+        !card.Keywords.Contains(MyCustomEnums.Waxed) &&
+        !card.Keywords.Contains(CardKeyword.Exhaust);
+
+    public static bool IsPlayableWaxTarget(CardModel card) =>
+        IsValidWaxTarget(card) && !card.Keywords.Contains(CardKeyword.Unplayable);
+
+    public static void Apply(CardModel card)
+    {
+        if (card.Keywords.Contains(MyCustomEnums.Waxed))
+            return;
+        IsWax.Set(card, false);
+        CardCmd.ApplyKeyword(card, MyCustomEnums.Waxed);
+    }
+
     public static LocString WaxKeywordPrefix =>
         new("card_keywords", "DEVOTED-WAXED.wasCardPrefix");
     
@@ -66,15 +82,9 @@ public class Waxed
     {
         if (__instance.Keywords.Contains(MyCustomEnums.Waxed))
         {
-            if (IsWax.Get(__instance))
-            {
-                if (!__instance.Keywords.Contains(CardKeyword.Exhaust))
-                    CardCmd.ApplyKeyword(__instance, CardKeyword.Exhaust);
-            }
-            else
-            {
-                IsWax.Set(__instance, true);
-            }
+            if (IsWax.Get(__instance) || __instance.GetEnchantedReplayCount() > 0)
+                __instance.ExhaustOnNextPlay = true;
+            IsWax.Set(__instance, true);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Devoted.DevotedCode.Keywords;
+using Devoted.DevotedCode.Keywords;
+using Devoted.DevotedCode.Character;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -34,7 +35,7 @@ public class ChimeUpgradedCardCreatePower: DevotedPower
         var player = Owner.Player;
         for (int i = 0; i < creativeAiCreatePower.Amount; ++i)
         {
-            CardModel card = CardFactory.GetDistinctForCombat(player, player.Character.CardPool.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains(MyCustomEnums.SerenityCard))), 1, player.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
+            CardModel card = CardFactory.GetDistinctForCombat(player, ModelDb.CardPool<DevotedCardPool>().GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains(MyCustomEnums.SerenityCard))), 1, player.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
             if (card != null)
             {
                 CardCmd.Upgrade(card);
@@ -53,7 +54,7 @@ public class ChimeUpgradedCardCreatePower: DevotedPower
             return;
         for (int i = 0; i < creativeAiCreatePower.Amount; ++i)
         {
-            CardModel card = CardFactory.GetDistinctForCombat(player, player.Character.CardPool.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains(MyCustomEnums.SerenityCard))), 1, player.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
+            CardModel card = CardFactory.GetDistinctForCombat(player, ModelDb.CardPool<DevotedCardPool>().GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains(MyCustomEnums.SerenityCard))), 1, player.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
             if (card != null)
             {
                 CardCmd.Upgrade(card);

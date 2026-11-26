@@ -1,4 +1,4 @@
-﻿using Devoted.DevotedCode.Keywords;
+using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using Devoted.DevotedCode.Powers.VowPowers;
 using MegaCrit.Sts2.Core.Combat;
@@ -27,14 +27,14 @@ public class WaxenStrikePower : DevotedPower
 
         if (card.Owner.Creature != vow.Owner
             || !card.Tags.Contains(CardTag.Strike)
-            || !IsValidWaxTarget(card))
+            || !Waxed.IsValidWaxTarget(card))
             return;
         
         
         vow.Flash();
         CardModel clone = card.CreateClone();
         clone.EnergyCost.SetThisCombat(0);
-        CardCmd.ApplyKeyword(clone, MyCustomEnums.Waxed);
+        Waxed.Apply(clone);
         await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, card.Owner);
     }
     
@@ -48,11 +48,6 @@ public class WaxenStrikePower : DevotedPower
             return;
         await PowerCmd.Decrement((PowerModel) power);
     }
-    
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
 
 }

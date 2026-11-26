@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -16,16 +16,16 @@ namespace Devoted.DevotedCode.Cards.Common;
 
  
 [Pool(typeof(DevotedCardPool))]
-public class CandleMaking() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public class PreparedWaxing() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(9, ValueProp.Move)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust), HoverTipFactory.FromKeyword(MyCustomEnums.Waxed)];
 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        CandleMaking cardSource = this;
+        PreparedWaxing cardSource = this;
 
         await CommonActions.CardBlock(this, cardPlay);
         await CreatureCmd.TriggerAnim(
@@ -42,13 +42,8 @@ public class CandleMaking() : DevotedCard(1, CardType.Skill, CardRarity.Common, 
 
         foreach (CardModel c in drawPile)
         {
-            if (c.Keywords.Contains(CardKeyword.Unplayable))
-                continue;
 
-            if (c.Type is CardType.Curse or CardType.Quest)
-                continue;
-
-            if (!IsValidWaxTarget(c))
+            if (!Waxed.IsPlayableWaxTarget(c))
                 continue;
 
             validWaxTargets.Add(c);
@@ -57,16 +52,7 @@ public class CandleMaking() : DevotedCard(1, CardType.Skill, CardRarity.Common, 
         if (validWaxTargets.Count == 0)
             return;
 
-        List<CardModel> prioritized = new();
-
-        foreach (CardModel c in validWaxTargets)
-        {
-            if (c.Type is CardType.Attack or CardType.Skill or CardType.Power)
-                prioritized.Add(c);
-        }
-
-        IReadOnlyList<CardModel> items =
-            prioritized.Count > 0 ? prioritized : validWaxTargets;
+        IReadOnlyList<CardModel> items = validWaxTargets;
 
         CardModel card = (await CardSelectCmd.FromSimpleGrid(
             choiceContext,
@@ -78,17 +64,11 @@ public class CandleMaking() : DevotedCard(1, CardType.Skill, CardRarity.Common, 
         if (card == null)
             return;
 
-        CardCmd.ApplyKeyword(card, MyCustomEnums.Waxed);
+        Waxed.Apply(card);
         CardCmd.Preview(card);
     }
 
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3M);
-    
-        
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
     
 }

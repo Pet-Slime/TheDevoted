@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers;
@@ -15,23 +15,23 @@ namespace Devoted.DevotedCode.Cards.Common;
 
 
 [Pool(typeof(DevotedCardPool))]
-public class Mortification() : DevotedCard(2, CardType.Skill, CardRarity.Common, TargetType.Self)
+public class Mortification() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     
     protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.PenanceTrigger];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4M, ValueProp.Unpowered | ValueProp.Move), new BlockVar(16M, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(3M), new BlockVar(9M, ValueProp.Move)];
     
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         Mortification cardSource = this;
         VfxCmd.PlayOnCreatureCenter(cardSource.Owner.Creature, "vfx/vfx_bloody_impact");
-        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars.Damage, (CardModel) cardSource);
+        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars.HpLoss.BaseValue, ValueProp.Unpowered | ValueProp.Move, (CardModel) cardSource, cardPlay);
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
         SfxCmd.Play("event:/sfx/characters/ironclad/ironclad_bloodwall");
         VfxCmd.PlayOnCreature(cardSource.Owner.Creature, "vfx/vfx_blood_wall");
         Decimal num = await CreatureCmd.GainBlock(cardSource.Owner.Creature, cardSource.DynamicVars.Block, cardPlay);
     }
 
-    protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(4M);
+    protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3M);
 }

@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Common;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
@@ -21,7 +21,7 @@ public class Atonement() : DevotedCard(3, CardType.Power, CardRarity.Rare, Targe
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PenanceHealPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceHealPower>(1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceHealPower>(2M)];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {

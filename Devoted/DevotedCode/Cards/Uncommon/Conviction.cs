@@ -15,10 +15,10 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
 [Pool(typeof(DevotedCardPool))]
-public class Conviction() : DevotedCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class Conviction() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DevotionPower>(1M), new BlockVar(11, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DevotionPower>(1M), new BlockVar(6, ValueProp.Move)];
 
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<DevotionPower>()];
@@ -35,7 +35,6 @@ public class Conviction() : DevotedCard(2, CardType.Skill, CardRarity.Uncommon, 
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DevotionPower"].UpgradeValueBy(1m);
         DynamicVars["Block"].UpgradeValueBy(3m);
     }
 }

@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Rare;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -24,7 +24,7 @@ public class BellOfInnerWrath() : DevotedCard(1, CardType.Power, CardRarity.Unco
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChimeZealotryPower>(1M)];
     
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ZealPower>(), HoverTipFactory.FromPower<DevotionPower>()]; 
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ZealPower>(), HoverTipFactory.FromPower<FaithPower>()]; 
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {

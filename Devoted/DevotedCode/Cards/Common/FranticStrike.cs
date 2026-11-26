@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using Godot;
@@ -18,6 +18,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Devoted.DevotedCode.Cards.Common;
 
   
+// Display name: Heretical Strike. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class FranticStrike() : DevotedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
@@ -32,7 +33,7 @@ public class FranticStrike() : DevotedCard(1, CardType.Attack, CardRarity.Common
         FranticStrike card = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
 
-        AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount((int)card.DynamicVars.Repeat.BaseValue).FromCard((CardModel) card).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount((int)card.DynamicVars.Repeat.BaseValue).FromCard((CardModel) card, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         ZealPower litanyPower = await PowerCmd.Apply<ZealPower>(choiceContext, card.Owner.Creature, card.DynamicVars["ZealPower"].BaseValue, card.Owner.Creature, (CardModel) card);
     }
 

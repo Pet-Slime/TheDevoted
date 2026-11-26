@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using Devoted.DevotedCode.Powers.PenancePowers;
@@ -13,6 +13,7 @@ namespace Devoted.DevotedCode.Cards.Rare;
 
 
   
+// Display name: Wrath's Price. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class ZealousFury() : DevotedCard(0, CardType.Power, CardRarity.Rare, TargetType.Self)
 {

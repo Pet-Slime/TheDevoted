@@ -78,4 +78,20 @@ public static class StringExtensions
     {
         return Path.Join(MainFile.ResPath, "images", "potions", path);
     }
+    
+    public static string CharacterImagePath(this string path)
+    {
+        return Path.Join(MainFile.ResPath, "images", "character", path);
+    }
+    
+    public static string CharacterVisualPath(this string path)
+    {
+        return Path.Join(MainFile.ResPath, "scenes", 
+            "creature_visuals", path);
+    }
+    
+    public static string CharacterSelectBgPath(this string path)
+    {
+        return Path.Join(MainFile.ResPath, "scenes", "screens", "char_select", path);
+    }
 }

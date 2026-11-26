@@ -31,8 +31,8 @@ public class VotiveStrike() : DevotedCard(2, CardType.Attack, CardRarity.Rare, T
     {    
         VotiveStrike card = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
-        AttackCommand attackCommand2 = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        AttackCommand attackCommand2 = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         VowOfStrikesPower vigorPower = await PowerCmd.Apply<VowOfStrikesPower>(choiceContext, card.Owner.Creature, (Decimal) card.DynamicVars["VowOfStrikesPower"].IntValue, card.Owner.Creature, (CardModel) card);
     }
     

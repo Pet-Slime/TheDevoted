@@ -21,7 +21,7 @@ public class VowOfAshPower : DevotedPower
     
     public override bool AllowNegative => false;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4M, ValueProp.Unpowered | ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar("SelfDamage", 4M, ValueProp.Unpowered)];
     
     
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -33,12 +33,8 @@ public class VowOfAshPower : DevotedPower
 
         if (cardPlay.Card.Type == CardType.Attack)
         {
-            IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage((PlayerChoiceContext) new ThrowingPlayerChoiceContext(),
-                vow.Owner, 
-                vow.DynamicVars.Damage.BaseValue, 
-                ValueProp.Unpowered, 
-                (Creature) null, 
-                (CardModel) null);
+            DamageVar dynamicVar = (DamageVar) vow.DynamicVars["SelfDamage"];
+            IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, vow.Owner, dynamicVar.BaseValue, dynamicVar.Props, vow.Owner);
         }
     }
     

@@ -16,11 +16,11 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
 [Pool(typeof(DevotedCardPool))]
-public class ScourAndStoke() : DevotedCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class ScourAndStoke() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<PenanceRagePower>(2M), new DamageVar(3, ValueProp.Move)];
+        [new PowerVar<PenanceRagePower>(1M), new DamageVar(3, ValueProp.Move)];
 
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PenanceRagePower>()];
@@ -31,11 +31,11 @@ public class ScourAndStoke() : DevotedCard(2, CardType.Attack, CardRarity.Uncomm
         ScourAndStoke card = this;
         ArgumentNullException.ThrowIfNull((object)cardPlay.Target, "cardPlay.Target");
         AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount(3)
-            .FromCard((CardModel)card).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash")
+            .FromCard((CardModel)card, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         PenanceRagePower vigorPower = await PowerCmd.Apply<PenanceRagePower>(choiceContext, card.Owner.Creature,
             (Decimal)card.DynamicVars["PenanceRagePower"].IntValue, card.Owner.Creature, (CardModel)card);
     }
 
-    protected override void OnUpgrade() => this.DynamicVars["PenanceRagePower"].UpgradeValueBy(2M);
+    protected override void OnUpgrade() => this.DynamicVars["PenanceRagePower"].UpgradeValueBy(1M);
 }

@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Godot;
@@ -17,11 +17,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Devoted.DevotedCode.Cards.Common;
 
 
+// Display name: Rushlight. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
-public class RushLight() : DevotedCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public class RushLight() : DevotedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(18M, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9M, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(MyCustomEnums.Waxed), HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
 
@@ -30,26 +31,21 @@ public class RushLight() : DevotedCard(2, CardType.Attack, CardRarity.Common, Ta
     {
         RushLight card1 = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(card1.DynamicVars.Damage.BaseValue).FromCard((CardModel) card1).Targeting(cardPlay.Target).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(card1.DynamicVars.Damage.BaseValue).FromCard((CardModel) card1, cardPlay).Targeting(cardPlay.Target).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
         CardPile pile = PileType.Hand.GetPile(card1.Owner);
-        var validCards = pile.Cards.Where(IsValidWaxTarget).ToList();
+        var validCards = pile.Cards.Where(Waxed.IsValidWaxTarget).ToList();
         if (validCards.Count == 0)
             return;
         CardModel card2 = card1.Owner.RunState.Rng.CombatCardSelection.NextItem(validCards);
         if (card2 == null)
             return;
-        CardCmd.ApplyKeyword(card2, MyCustomEnums.Waxed);
+        Waxed.Apply(card2);
     }
 
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(6m);
+        DynamicVars.Damage.UpgradeValueBy(3m);
     }
-    
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
 }

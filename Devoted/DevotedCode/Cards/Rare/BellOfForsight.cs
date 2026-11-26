@@ -18,7 +18,7 @@ public class BellOfForesight() : DevotedCard(2, CardType.Power, CardRarity.Rare,
     protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.SerenityCard];    
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChimeDrawPower>(1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChimeDrawPower>(2M)];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {

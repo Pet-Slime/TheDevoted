@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Devoted.DevotedCode.Cards.Uncommon;
 
+// Display name: Funeral Knell. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class WaxenKnell() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
@@ -30,7 +31,7 @@ public class WaxenKnell() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon,
         WaxenKnell cardSource = this;
         
         VfxCmd.PlayOnCreatureCenter(cardSource.Owner.Creature, "vfx/vfx_bloody_impact");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource).TargetingAllOpponents(cardSource.CombatState).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "heavy_attack.mp3").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).TargetingAllOpponents(cardSource.CombatState).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "heavy_attack.mp3").Execute(choiceContext);
         PenanceWaxedPower vigorPower = await PowerCmd.Apply<PenanceWaxedPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["PenanceWaxedPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 

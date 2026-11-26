@@ -1,4 +1,6 @@
-﻿using Devoted.DevotedCode.Powers;
+using BaseLib.Abstracts;
+using Devoted.DevotedCode.Cards.Ancient;
+using Devoted.DevotedCode.Powers;
 using Devoted.DevotedCode.Powers.PenancePowers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,9 +13,11 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace Devoted.DevotedCode.Cards.Basic;
 
 
-public class TestOfFaith() : DevotedCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public class TestOfFaith() : DevotedCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self), ITranscendenceCard
 {
     
+    public CardModel GetTranscendenceTransformedCard() => ModelDb.Card<SevenStarPentacle>();
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("FaithGain", 3m)];
 
     

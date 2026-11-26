@@ -27,10 +27,10 @@ public class ChimeDamagePower: ChimeBasePower
             return;
         power.Flash();
         VfxCmd.PlayOnCreatureCenter(target, "vfx/vfx_attack_blunt");
-        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), 
-            target, 
-            (Decimal) power.Amount, ValueProp.Unpowered, 
-            power.Owner, 
-            (CardModel) null);
+        
+        
+        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, target, (Decimal)power.Amount, ValueProp.Unpowered | ValueProp.SkipHurtAnim, power.Owner);
+        
+
     }
 }

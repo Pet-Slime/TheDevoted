@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Rare;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -15,6 +15,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
 
+// Display name: Bell of Ruin. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class BellOfDetachment() : DevotedCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
@@ -30,7 +31,7 @@ public class BellOfDetachment() : DevotedCard(2, CardType.Power, CardRarity.Unco
     {
         BellOfDetachment cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        ChimeVulnPower demonFormPower = await PowerCmd.Apply<ChimeVulnPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["SerenityVulnPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        ChimeVulnPower demonFormPower = await PowerCmd.Apply<ChimeVulnPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["ChimeVulnPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     
 

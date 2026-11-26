@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Common;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
@@ -15,6 +15,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
+// Display name: Defiant Stand. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class RighteousDefense() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {

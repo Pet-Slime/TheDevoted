@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Common;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -19,6 +19,7 @@ namespace Devoted.DevotedCode.Cards.Rare;
 
 
 
+// Display name: Burning Atonement. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class FlamesOfPurification() : DevotedCard(2, CardType.Attack, CardRarity.Rare, TargetType.Self)
 {
@@ -33,7 +34,7 @@ public class FlamesOfPurification() : DevotedCard(2, CardType.Attack, CardRarity
     {
         FlamesOfPurification cardSource = this;
         PenanceRetributionPower vigorPower = await PowerCmd.Apply<PenanceRetributionPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["PenanceRetributionPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
-        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars.HpLoss.BaseValue,  ValueProp.Unpowered | ValueProp.Move, (CardModel) cardSource);
+        IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars.HpLoss.BaseValue, ValueProp.Unpowered | ValueProp.Move, (CardModel) cardSource, cardPlay);
     }
 
 

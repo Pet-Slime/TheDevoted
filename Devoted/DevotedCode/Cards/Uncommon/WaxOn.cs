@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -35,12 +35,12 @@ public class WaxOn() : DevotedCard(2, CardType.Skill, CardRarity.Uncommon, Targe
         {
             
             MainFile.Logger.Info($"current card checking {card.ToString()}");
-            bool alreadyWaxed = IsValidWaxTarget(card);
+            bool alreadyWaxed = Waxed.IsValidWaxTarget(card);
             MainFile.Logger.Info($"already waxed {alreadyWaxed}");
             if (!alreadyWaxed)
                 continue;
             
-            CardCmd.ApplyKeyword(card, MyCustomEnums.Waxed);
+            Waxed.Apply(card);
             MainFile.Logger.Info($"Waxed {card.Keywords.Contains(MyCustomEnums.Waxed)}");
             ++exhaustedCount;
             
@@ -51,12 +51,7 @@ public class WaxOn() : DevotedCard(2, CardType.Skill, CardRarity.Uncommon, Targe
             (Decimal) cardSource.DynamicVars["FaithPower"].IntValue * exhaustedCount, 
             cardSource.Owner.Creature, (CardModel) cardSource))!;
     }
-    
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
     
     protected override void OnUpgrade()
     {

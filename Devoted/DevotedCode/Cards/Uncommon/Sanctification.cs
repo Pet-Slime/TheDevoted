@@ -1,4 +1,4 @@
-﻿using BaseLib.Extensions;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -16,6 +16,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
   
+// Display name: Reconciliation. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class Sanctification() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {

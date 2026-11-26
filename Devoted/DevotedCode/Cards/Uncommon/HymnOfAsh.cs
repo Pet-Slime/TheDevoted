@@ -38,7 +38,7 @@ public class HymnOfAsh() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, 
     {
         HymnOfAsh cardSource = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.CalculatedDamage).FromCard((CardModel) cardSource).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.CalculatedDamage).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
     }
 
 

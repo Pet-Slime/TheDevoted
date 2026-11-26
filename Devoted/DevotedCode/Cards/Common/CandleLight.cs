@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Uncommon;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
@@ -16,11 +16,12 @@ namespace Devoted.DevotedCode.Cards.Common;
 
 
   
+// Display name: Contrition. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class CandleLight() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceWaxedPower>(2M), new BlockVar(3, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceWaxedPower>(2M), new BlockVar(5, ValueProp.Move)];
 
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PenanceWaxedPower>(), HoverTipFactory.FromPower<WeakPower>(),];
@@ -38,6 +39,6 @@ public class CandleLight() : DevotedCard(1, CardType.Skill, CardRarity.Common, T
     protected override void OnUpgrade()
     {
         DynamicVars["PenanceWaxedPower"].UpgradeValueBy(1m);
-        DynamicVars["Block"].UpgradeValueBy(2m);
+        DynamicVars["Block"].UpgradeValueBy(3m);
     }
 }

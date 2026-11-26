@@ -35,13 +35,13 @@ public class BellOfCalmMind() : DevotedCard(3, CardType.Power, CardRarity.Uncomm
         if (cardSource.IsUpgraded)
         {
             ChimeUpgradedCardCreatePower demonFormCreatePower = (await PowerCmd.Apply<ChimeUpgradedCardCreatePower>(choiceContext,
-                cardSource.Owner.Creature, cardSource.DynamicVars["SerenityCardCreatePower"].BaseValue,
+                cardSource.Owner.Creature, cardSource.DynamicVars["ChimeCardCreatePower"].BaseValue,
                 cardSource.Owner.Creature, (CardModel)cardSource))!;
         }
         else
         {
             ChimeCardCreatePower demonFormCreatePower = (await PowerCmd.Apply<ChimeCardCreatePower>(choiceContext,
-                cardSource.Owner.Creature, cardSource.DynamicVars["SerenityCardCreatePower"].BaseValue,
+                cardSource.Owner.Creature, cardSource.DynamicVars["ChimeCardCreatePower"].BaseValue,
                 cardSource.Owner.Creature, (CardModel)cardSource))!;
         }
     }

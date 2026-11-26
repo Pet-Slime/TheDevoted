@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Common;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -32,7 +32,7 @@ public class WaxenEcho() : DevotedCard(1, CardType.Attack, CardRarity.Rare, Targ
     {
         WaxenEcho cardSource = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource).Targeting(cardPlay.Target).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
         WaxenStrikePower vigorPower = await PowerCmd.Apply<WaxenStrikePower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["WaxenStrikePower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
 
     }
@@ -42,10 +42,5 @@ public class WaxenEcho() : DevotedCard(1, CardType.Attack, CardRarity.Rare, Targ
     {
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
-    
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
 }

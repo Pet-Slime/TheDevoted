@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -29,7 +29,7 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
     {
         Wicklash cardSource = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
 
         var drawPile = PileType.Discard.GetPile(cardSource.Owner).Cards;
 
@@ -43,10 +43,7 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
             if (c.Keywords.Contains(CardKeyword.Unplayable))
                 continue;
 
-            if (c.Type is CardType.Curse or CardType.Quest)
-                continue;
-
-            if (!IsValidWaxTarget(c))
+            if (!Waxed.IsValidWaxTarget(c))
                 continue;
 
             validWaxTargets.Add(c);
@@ -54,17 +51,9 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
 
         if (validWaxTargets.Count == 0)
             return;
+        
 
-        List<CardModel> prioritized = new();
-
-        foreach (CardModel c in validWaxTargets)
-        {
-            if (c.Type is CardType.Attack or CardType.Skill or CardType.Power)
-                prioritized.Add(c);
-        }
-
-        IReadOnlyList<CardModel> items =
-            prioritized.Count > 0 ? prioritized : validWaxTargets;
+        IReadOnlyList<CardModel> items = validWaxTargets;
 
         CardModel card = (await CardSelectCmd.FromSimpleGrid(
             choiceContext,
@@ -76,7 +65,7 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
         if (card == null)
             return;
         
-        CardCmd.ApplyKeyword(card, MyCustomEnums.Waxed);
+        Waxed.Apply(card);
         CardCmd.Preview(card);
         CardPileAddResult cardPileAddResult = await CardPileCmd.Add(card, PileType.Draw, CardPilePosition.Top);
     }
@@ -86,10 +75,5 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
     {
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
-    
-    private static bool IsValidWaxTarget(CardModel c)
-    {
-        return !(c.Keywords.Contains(MyCustomEnums.Waxed)
-                 || c.Keywords.Contains(CardKeyword.Exhaust));
-    }
+
 }

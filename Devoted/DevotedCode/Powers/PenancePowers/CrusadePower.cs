@@ -19,14 +19,15 @@ public class CrusadePower: DevotedPower
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("ExtraDamage", 1m)];
 
+    
     public override Decimal ModifyDamageAdditive(
         Creature? target,
         Decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        CardPlay? cardPlay)
     {
-
         CrusadePower power = this;
         
         if (dealer == null || dealer != power.Owner)

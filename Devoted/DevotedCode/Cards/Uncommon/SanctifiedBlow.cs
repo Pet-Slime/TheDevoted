@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,6 +14,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
   
+// Display name: Blessed Blow. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class SanctifiedBlow() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
@@ -25,7 +26,7 @@ public class SanctifiedBlow() : DevotedCard(1, CardType.Attack, CardRarity.Uncom
     {
         SanctifiedBlow cardSource = this;
         ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         FaithPower vigorPower = await PowerCmd.Apply<FaithPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["FaithPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
         IEnumerable<CardModel> cardModels = await CardPileCmd.Draw(choiceContext, cardSource.DynamicVars.Cards.BaseValue, cardSource.Owner);
     }

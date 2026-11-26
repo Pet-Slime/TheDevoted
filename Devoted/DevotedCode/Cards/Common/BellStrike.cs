@@ -33,9 +33,11 @@ public class BellStrike() : DevotedCard(1, CardType.Attack, CardRarity.Common, T
     {
         BellStrike cardSource = this;
         ArgumentNullException.ThrowIfNull((object)cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue)
-            .FromCard((CardModel)cardSource).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
+        
+        
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        
+        
         ChimeDamagePower vigorPower = await PowerCmd.Apply<ChimeDamagePower>(choiceContext,
             cardSource.Owner.Creature, (Decimal)cardSource.DynamicVars["ChimeDamagePower"].IntValue,
             cardSource.Owner.Creature, (CardModel)cardSource);

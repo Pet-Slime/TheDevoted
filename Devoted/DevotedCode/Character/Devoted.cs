@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace Devoted.DevotedCode.Character;
 
@@ -19,10 +20,13 @@ public class Devoted : PlaceholderCharacterModel
 {
     public const string CharacterId = "Devoted";
 
-    public static readonly Color Color = new("F4F1E8");
+    public static readonly Color Color = new("FAF1B9");
+
     public override Color EnergyLabelOutlineColor => new("725C37");
 
     public override Color NameColor => Color;
+
+    public override Color MapDrawingColor => new("F4F1E8");
     public override CharacterGender Gender => CharacterGender.Feminine;
     public override int StartingHp => 80;
 
@@ -69,4 +73,10 @@ public class Devoted : PlaceholderCharacterModel
     public override string CustomMapMarkerPath => "map_marker_devote.png".CharacterUiPath();
     
     public override string CustomEnergyCounterPath => "devoted_energy_counter.tscn".CharacterUiEnergyPath();
+    
+    public override string CustomVisualPath =>
+        "devoted.tscn".CharacterVisualPath();
+    
+    public override string CustomCharacterSelectBg =>
+        "devoted_select_bg.tscn".CharacterSelectBgPath();
 }

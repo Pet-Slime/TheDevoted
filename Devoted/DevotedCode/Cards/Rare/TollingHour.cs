@@ -14,13 +14,13 @@ namespace Devoted.DevotedCode.Cards.Rare;
 
 
 [Pool(typeof(DevotedCardPool))]
-public class TollingHour() : DevotedCard(1, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
+public class TollingHour() : DevotedCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
 
     protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.TollTriggers];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("TollTriggers", 2m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("TollTriggers", 3m)];
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

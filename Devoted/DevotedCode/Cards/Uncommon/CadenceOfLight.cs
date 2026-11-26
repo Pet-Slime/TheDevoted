@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using Godot;
@@ -23,6 +23,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 
 
   
+// Display name: Radiant Barrage. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class CadenceOfLight() : DevotedCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
@@ -34,8 +35,8 @@ public class CadenceOfLight() : DevotedCard(0, CardType.Attack, CardRarity.Uncom
     
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((Func<CardModel, Creature, Decimal>) ((card, _) =>
         {
-            ICombatState combatState = card.CombatState;
-            return (Decimal) (combatState != null ? combatState.PlayerCreatures.Where<Creature>((Func<Creature, bool>) (c => c.IsAlive)).Sum<Creature>((Func<Creature, int>) (c => c.GetPowerAmount<FaithPower>())) : 0);
+            return card.IsMutable && card.Owner?.Creature != null
+                ? card.Owner.Creature.GetPowerAmount<FaithPower>() : 0M;
         }))];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FaithPower>()];
@@ -57,7 +58,7 @@ public class CadenceOfLight() : DevotedCard(0, CardType.Attack, CardRarity.Uncom
             if (instance2 != null)
                 instance2.GlobalUi.AddChildSafely((Node) NSmokyVignetteVfx.Create(color, color));
         }
-        AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.CalculatedDamage).WithHitCount(num1).FromCard((CardModel) card).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_lightning").Execute(choiceContext);
+        AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.CalculatedDamage).WithHitCount(num1).FromCard((CardModel) card, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_lightning").Execute(choiceContext);
     }
 
 

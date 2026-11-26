@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -18,6 +18,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Devoted.DevotedCode.Cards.Rare;
 
 
+// Display name: Desperate Fervor. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
 public class Overexert() : DevotedCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {

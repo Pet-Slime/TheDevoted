@@ -19,7 +19,7 @@ public class VowOfStrikesPower : DevotedPower
     
     public override bool AllowNegative => false;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar("SelfDamage", 3M, ValueProp.Unblockable | ValueProp.Unpowered)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar("SelfDamage", 5M, ValueProp.Unpowered)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.ReplayStatic)];
     
@@ -38,7 +38,7 @@ public class VowOfStrikesPower : DevotedPower
         else
         {
             DamageVar dynamicVar = (DamageVar) vow.DynamicVars["SelfDamage"];
-            IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, vow.Owner, dynamicVar.BaseValue, dynamicVar.Props, vow.Owner, (CardModel) null);
+            IEnumerable<DamageResult> damageResults = await CreatureCmd.Damage(choiceContext, vow.Owner, dynamicVar.BaseValue, dynamicVar.Props, vow.Owner);
         }
     }
     
