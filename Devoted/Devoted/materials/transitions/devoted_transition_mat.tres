@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://Devoted/shaders/devoted_transition.gdshader" id="1"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/threshold = 0.0
+shader_parameter/threshold_start = 0.2
+shader_parameter/flame_count = 12.0
+shader_parameter/flame_height = 0.22
+shader_parameter/flame_distortion = 0.30
+shader_parameter/flame_speed = 8.0
+shader_parameter/edge_softness = 0.002

@@ -79,4 +79,7 @@ public class Devoted : PlaceholderCharacterModel
     
     public override string CustomCharacterSelectBg =>
         "devoted_select_bg.tscn".CharacterSelectBgPath();
+    
+    public override string CustomCharacterSelectTransitionPath =>
+        $"{MainFile.ResPath}/materials/transitions/devoted_transition_mat.tres";
 }
