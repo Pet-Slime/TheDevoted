@@ -1,0 +1,6 @@
+{
+  "OPTION_DEVOTED_DREDGE.name": "Dredge",
+  "OPTION_DEVOTED_DREDGE.description": "For every [blue]3[/blue] saved cards, choose up to [blue]1[/blue] to add to your [gold]Deck[/gold]. The remaining cards from each set are permanently lost. Then you may remove a card from your [gold]Deck[/gold].",
+  "OPTION_DEVOTED_DREDGE.descriptionDisabled": "[red]Dredge requires at least 3 saved cards.[/red]",
+  "OPTION_DEVOTED_DREDGE.used": "[red]You have already used Dredge this act.[/red]"
+}
