@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Hooks;
 using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -26,23 +27,39 @@ namespace Devoted.DevotedCode.Cards.Rare;
 [Pool(typeof(DevotedCardPool))]
 public class UnyieldingBelief() : DevotedCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CalculationBaseVar(12M), new CalculationExtraVar(2M), new CalculatedBlockVar(ValueProp.Move).WithMultiplier((Func<CardModel, Creature, decimal>) ((card, _) => Scaling(card)))];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new BlockVar(12M, ValueProp.Move), new CalculationExtraVar(2M), new TotalBlockVar()];
+
+    private sealed class TotalBlockVar() : DynamicVar("CalculatedBlock", 0M)
+    {
+        public override void UpdateCardPreview(CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)
+        {
+            // GainBlockInternal truncates at the end of each gain, before they are added.
+            decimal Preview(decimal value) => runGlobalHooks && card.CombatState is { } combat
+                ? decimal.Truncate(Hook.ModifyBlock(combat, card.Owner.Creature, value, ValueProp.Move, card, null, out _))
+                : value;
+            decimal extra = Bonus(card);
+            PreviewValue = Preview(card.DynamicVars.Block.BaseValue) + (extra > 0 ? Preview(extra) : 0M);
+        }
+    }
 
     public override bool GainsBlock => true;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FaithPower>(), HoverTipFactory.FromPower<ZealPower>()];
-    private static decimal Scaling(CardModel card)
+    private static decimal Bonus(CardModel card)
     {
         if (!card.IsMutable || card.Owner?.Creature == null) return 0M;
         var creature = card.Owner.Creature;
-        return Math.Max(-3M, FaithPower.GetCompletedCycles(creature) + creature.GetPowerAmount<ZealPower>());
+        return card.DynamicVars.CalculationExtra.BaseValue * Math.Max(0M, FaithPower.GetCompletedCycles(creature) + creature.GetPowerAmount<ZealPower>());
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        decimal amount = Math.Max(0M, DynamicVars.CalculatedBlock.Calculate(cardPlay.Target));
-        await CreatureCmd.GainBlock(Owner.Creature, amount, DynamicVars.CalculatedBlock.Props, cardPlay);
+        decimal extra = Bonus(this);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        if (extra > 0)
+            await CreatureCmd.GainBlock(Owner.Creature, extra, ValueProp.Move, cardPlay);
     }
 
-    protected override void OnUpgrade() => DynamicVars.CalculationBase.UpgradeValueBy(4M);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4M);
 }

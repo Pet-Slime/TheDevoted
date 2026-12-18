@@ -1,11 +1,11 @@
 {
-  "DEVOTED-FLAME_OF_HOPE.description": "At the start of your turn, gain 1 [gold]Faith[/gold]",
+  "DEVOTED-FLAME_OF_HOPE.description": "At the start of your turn, gain [blue]{FaithPower}[/blue] [gold]Faith[/gold].",
   "DEVOTED-FLAME_OF_HOPE.flavor": "WIP",
-  "DEVOTED-FLAME_OF_HOPE.title": "Flame Of Hope",
-  "DEVOTED-FLAME_OF_BELIEF.description": "At the start of your turn, gain 3 [gold]Faith[/gold]",
+  "DEVOTED-FLAME_OF_HOPE.title": "Flame of Hope",
+  "DEVOTED-FLAME_OF_BELIEF.description": "At the start of your turn, gain [blue]{FaithPower}[/blue] [gold]Faith[/gold].",
   "DEVOTED-FLAME_OF_BELIEF.flavor": "WIP",
-  "DEVOTED-FLAME_OF_BELIEF.title": "Flame Of Belief",
-  "MELTING_HEART.description": "At the start of combat, gain 2 Slippery.",
-  "MELTING_HEART.flavor": "",
-  "MELTING_HEART.title": "MeltingHeart"
+  "DEVOTED-FLAME_OF_BELIEF.title": "Flame of Belief",
+  "DEVOTED-MELTING_HEART.description": "At the start of each combat, gain [blue]{SlipperyPower}[/blue] [gold]Slippery[/gold].",
+  "DEVOTED-MELTING_HEART.flavor": "",
+  "DEVOTED-MELTING_HEART.title": "Melting Heart"
 }

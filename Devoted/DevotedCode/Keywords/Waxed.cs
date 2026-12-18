@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Entities.Players;
 using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
@@ -19,17 +20,32 @@ public class Waxed
     
 
     
-    // Common eligibility rules; selection-specific Unplayable restrictions remain opt-in.
+    public static LocString SelectionPrompt => new("card_selection", "DEVOTED-TO_WAX");
+
     public static bool IsValidWaxTarget(CardModel card) =>
         !card.Keywords.Contains(MyCustomEnums.Waxed) &&
         !card.Keywords.Contains(CardKeyword.Exhaust);
 
-    public static bool IsPlayableWaxTarget(CardModel card) =>
-        IsValidWaxTarget(card) && !card.Keywords.Contains(CardKeyword.Unplayable);
+    internal static IEnumerable<CardModel> OutsideExhaust(Player owner) =>
+        owner.PlayerCombatState?.AllCards.Where(c => c.Keywords.Contains(MyCustomEnums.Waxed)
+            && c.Pile is { Type: not PileType.Exhaust }) ?? Enumerable.Empty<CardModel>();
+
+    internal static async Task<int> ExhaustAll(PlayerChoiceContext context, Player owner)
+    {
+        var targets = OutsideExhaust(owner).ToArray();
+        int exhausted = 0;
+        foreach (var card in targets)
+        {
+            if (card.Pile is not { Type: not PileType.Exhaust }) continue;
+            if (await CardCmd.Exhaust(context, card) is { success: true })
+                exhausted++;
+        }
+        return exhausted;
+    }
 
     public static void Apply(CardModel card)
     {
-        if (card.Keywords.Contains(MyCustomEnums.Waxed))
+        if (!IsValidWaxTarget(card))
             return;
         IsWax.Set(card, false);
         CardCmd.ApplyKeyword(card, MyCustomEnums.Waxed);
@@ -74,17 +90,38 @@ public class Waxed
     
     [HarmonyPatch(nameof(CardModel.OnPlayWrapper))]
     [HarmonyPrefix]
-    private static void OnPlayHOok(CardModel __instance, PlayerChoiceContext choiceContext,
-        Creature? target,
-        bool isAutoPlay,
-        ResourceInfo resources,
-        bool skipCardPileVisuals = false)
+    private static void PrepareResultPile(CardModel __instance)
     {
-        if (__instance.Keywords.Contains(MyCustomEnums.Waxed))
-        {
-            if (IsWax.Get(__instance) || __instance.GetEnchantedReplayCount() > 0)
-                __instance.ExhaustOnNextPlay = true;
-            IsWax.Set(__instance, true);
-        }
+        // A second ordinary play can go through the normal result-pile command.
+        if (__instance.Keywords.Contains(MyCustomEnums.Waxed) && IsWax.Get(__instance)
+            && __instance.Type != CardType.Power && !__instance.IsDupe)
+            __instance.ExhaustOnNextPlay = true;
+    }
+}
+
+// The game chooses a result pile BEFORE it computes the actual series length.
+// Wait for the last real play, including Echo Form and Duplication,
+//  instead of predicting the count or running play-count hooks twice.
+[HarmonyPatch(typeof(MegaCrit.Sts2.Core.Hooks.Hook), nameof(MegaCrit.Sts2.Core.Hooks.Hook.AfterCardPlayed))]
+internal static class WaxSeriesCompletion
+{
+    [HarmonyPostfix]
+    private static void FinishSeries(PlayerChoiceContext choiceContext, CardPlay cardPlay, ref Task __result)
+    {
+        if (cardPlay.Card.Keywords.Contains(MyCustomEnums.Waxed))
+            __result = FinishAfterListeners(__result, choiceContext, cardPlay);
+    }
+
+    private static async Task FinishAfterListeners(Task listeners, PlayerChoiceContext context, CardPlay play)
+    {
+        await listeners;
+        var card = play.Card;
+        bool melted = Waxed.IsWax.Get(card);
+        Waxed.IsWax.Set(card, true);
+        if (!melted || !play.IsLastInSeries || play.ResultPile == PileType.Exhaust ||
+            card.Pile?.Type != PileType.Play || !play.Player.Creature.IsAlive) return;
+
+        // Moving it out of Play makes the wrapper skip its previously chosen destination.
+        await CardCmd.Exhaust(context, card);
     }
 }

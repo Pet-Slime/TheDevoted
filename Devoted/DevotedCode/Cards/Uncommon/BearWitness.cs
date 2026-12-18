@@ -26,19 +26,19 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 [Pool(typeof(DevotedCardPool))]
 public class BearWitness() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceWaxedPower>(3M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceSmotherPower>(3M)];
 
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PenanceWaxedPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PenanceSmotherPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         if (CombatState == null) return;
         foreach (var player in CombatState.PlayerCreatures.Where(c => c.IsAlive && c.IsPlayer).ToArray())
-            await PowerCmd.Apply<PenanceWaxedPower>(choiceContext, player, DynamicVars["PenanceWaxedPower"].BaseValue, Owner.Creature, this);
+            await PowerCmd.Apply<PenanceSmotherPower>(choiceContext, player, DynamicVars["PenanceSmotherPower"].BaseValue, Owner.Creature, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars["PenanceWaxedPower"].UpgradeValueBy(1M);
+    protected override void OnUpgrade() => DynamicVars["PenanceSmotherPower"].UpgradeValueBy(1M);
 }

@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -26,7 +26,7 @@ public class DivineStrength() : DevotedCard(2, CardType.Power, CardRarity.Rare, 
     {
         DivineStrength cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        DivineStrengthPower litanyPower = await PowerCmd.Apply<DivineStrengthPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["DivineStrengthPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<DivineStrengthPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["DivineStrengthPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     protected override void OnUpgrade()
     {

@@ -4,7 +4,7 @@
   "DEVOTED-DEVOTED.banter.dead.endTurnPing": "...",
   "DEVOTED-DEVOTED.cardsModifierDescription": "Candlelight cards will now appear in rewards and shops.",
   "DEVOTED-DEVOTED.cardsModifierTitle": "Candlelight Cards",
-  "DEVOTED-DEVOTED.description": "Character Selection\nScreen Description",
+  "DEVOTED-DEVOTED.description": "A flickering flame bound by solemn vows.\nEndures suffering to fuel her devastating attacks.",
   "DEVOTED-DEVOTED.eventDeathPrevention": "Co-op survival line",
   "DEVOTED-DEVOTED.goldMonologue": "Line spoken when obtaining a large amount of gold",
   "DEVOTED-DEVOTED.possessiveAdjective": "her",
@@ -12,5 +12,6 @@
   "DEVOTED-DEVOTED.pronounPossessive": "hers",
   "DEVOTED-DEVOTED.pronounSubject": "she",
   "DEVOTED-DEVOTED.title": "The Devoted",
-  "DEVOTED-DEVOTED.titleObject": "The Devoted"
+  "DEVOTED-DEVOTED.titleObject": "The Devoted",
+  "DEVOTED-DEVOTED.shortTitle": "Devoted"
 }

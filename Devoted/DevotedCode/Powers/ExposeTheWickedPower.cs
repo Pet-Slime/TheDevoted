@@ -19,12 +19,16 @@ namespace Devoted.DevotedCode.Powers;
 public class ExposeTheWickedPower : DevotedPower
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerStackType StackType => PowerStackType.Single;
     public override bool AllowNegative => false;
 
-    private HashSet<Creature>? _marks;
+    private List<Creature>? _marks;
     private Dictionary<CardModel, HashSet<Creature>>? _hits;
-    internal void Mark(Creature target) => (_marks ??= new()).Add(target);
+    internal void Mark(Creature target)
+    {
+        _marks ??= new();
+        if (!_marks.Contains(target)) _marks.Add(target);
+    }
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
@@ -48,6 +52,8 @@ public class ExposeTheWickedPower : DevotedPower
         if (cardPlay.Target != null && _marks.Contains(cardPlay.Target)) hitTargets.Add(cardPlay.Target);
         foreach (var marked in _marks.Where(hitTargets.Contains).ToArray())
         {
+            if (marked.IsAlive && !marked.Powers.OfType<ExposeTheWickedMarkPower>().Any(p => p.Applier == Owner))
+                continue;
             Flash();
             await PenanceBasePower.Trigger(choiceContext, Owner, marked, cardPlay.Card);
         }

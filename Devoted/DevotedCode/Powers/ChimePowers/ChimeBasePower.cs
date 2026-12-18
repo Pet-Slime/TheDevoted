@@ -61,6 +61,9 @@ public abstract class ChimeBasePower : DevotedPower
     // Both card plays and direct activations (e.g. Candle Vigil) use this path.
     internal async Task TriggerDirectly(PlayerChoiceContext choiceContext)
     {
+        if (!Owner.IsAlive || Amount <= 0 || !Owner.Powers.Contains(this)) return;
+        if ((this is ChimeRetributionPower or ChimeRuinPower) &&
+            Owner.CombatState?.HittableEnemies.Count is not > 0) return;
         await ResolveChimeEffect(choiceContext);
 
         if (Owner.IsAlive && Owner.GetPowerAmount<EternalResonancePower>() > 0)

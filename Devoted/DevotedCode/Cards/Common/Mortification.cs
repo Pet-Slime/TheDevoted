@@ -17,6 +17,8 @@ namespace Devoted.DevotedCode.Cards.Common;
 [Pool(typeof(DevotedCardPool))]
 public class Mortification() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
+    public override bool GainsBlock => true;
+
     
     protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.PenanceTrigger];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(3M), new BlockVar(9M, ValueProp.Move)];

@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Common;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
@@ -17,6 +17,8 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 [Pool(typeof(DevotedCardPool))]
 public class Conviction() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    public override bool GainsBlock => true;
+
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DevotionPower>(1M), new BlockVar(6, ValueProp.Move)];
 
@@ -29,7 +31,7 @@ public class Conviction() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, 
         
         await CommonActions.CardBlock(this, cardPlay);
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        DevotionPower vigorPower = await PowerCmd.Apply<DevotionPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["DevotionPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<DevotionPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["DevotionPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 
 

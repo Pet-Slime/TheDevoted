@@ -26,7 +26,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 [Pool(typeof(DevotedCardPool))]
 public class Reverence() : DevotedCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3M, ValueProp.Move), new PowerVar<DevotionPower>(1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5M, ValueProp.Move), new PowerVar<DevotionPower>(1M)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -41,5 +41,5 @@ public class Reverence() : DevotedCard(0, CardType.Skill, CardRarity.Uncommon, T
             await PowerCmd.Apply<DevotionPower>(choiceContext, Owner.Creature, DynamicVars["DevotionPower"].BaseValue, Owner.Creature, this);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2M);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3M);
 }

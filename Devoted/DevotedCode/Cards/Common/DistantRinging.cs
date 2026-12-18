@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Common;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -18,22 +18,24 @@ namespace Devoted.DevotedCode.Cards.Common;
 [Pool(typeof(DevotedCardPool))]
 public class DistantRinging() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
+    public override bool GainsBlock => true;
+
     
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8M, ValueProp.Move), new PowerVar<ChimeDrawPower>(1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7M, ValueProp.Move), new PowerVar<ChimeForesightPower>(1M)];
     
     
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ChimeDrawPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ChimeForesightPower>()];
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         DistantRinging cardSource = this;
         await CommonActions.CardBlock(this, cardPlay);
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        ChimeDrawPower vigorPower = await PowerCmd.Apply<ChimeDrawPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["ChimeDrawPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<ChimeForesightPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["ChimeForesightPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3M);

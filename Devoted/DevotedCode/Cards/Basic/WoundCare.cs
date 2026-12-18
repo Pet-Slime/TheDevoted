@@ -16,9 +16,9 @@ public class WoundCare() : DevotedCard(1, CardType.Skill, CardRarity.Basic, Targ
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        WoundCare notYet = this;
-        await CreatureCmd.TriggerAnim(notYet.Owner.Creature, "Cast", notYet.Owner.Character.CastAnimDelay);
-        await CreatureCmd.Heal(notYet.Owner.Creature, notYet.DynamicVars.Heal.BaseValue);
+        WoundCare cardSource = this;
+        await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
+        await CreatureCmd.Heal(cardSource.Owner.Creature, cardSource.DynamicVars.Heal.BaseValue);
     }
 
 

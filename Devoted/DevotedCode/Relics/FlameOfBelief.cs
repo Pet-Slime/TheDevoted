@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using MegaCrit.Sts2.Core.Commands;
@@ -30,9 +30,9 @@ public class FlameOfBelief : DevotedRelic
     {
         FlameOfBelief relic = this;
         if (player != relic.Owner)
-            return;;
+            return;
         relic.Flash();
-        FaithPower vigorPower = await PowerCmd.Apply<FaithPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), relic.Owner.Creature, (Decimal) relic.DynamicVars["FaithPower"].IntValue, relic.Owner.Creature, (CardModel) null);
+        await PowerCmd.Apply<FaithPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), relic.Owner.Creature, (Decimal) relic.DynamicVars["FaithPower"].IntValue, relic.Owner.Creature, null);
     }
     
 }

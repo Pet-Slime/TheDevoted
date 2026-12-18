@@ -1,4 +1,4 @@
-﻿using BaseLib.Extensions;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -28,16 +28,13 @@ public class WellOfFaith() : DevotedCard(2, CardType.Skill, CardRarity.Uncommon,
         WellOfFaith card = this;
         
         var faith = cardPlay.Card.Owner.Creature.GetPowerAmount<FaithPower>();
-        if (cardPlay.Card.Owner.HasPower<FaithPower>())
-        {
-            await PowerCmd.Remove<FaithPower>(cardPlay.Card.Owner.Creature);
-        }
+        await PowerCmd.Remove<FaithPower>(Owner.Creature);
 
-        var triggers = Math.Max(0, faith) + card.DynamicVars["Triggers"].IntValue;
+        var triggers = Math.Abs(faith) + card.DynamicVars["Triggers"].IntValue;
 
         for (var i = 0; i < triggers; i++)
         {
-            FaithPower vigorPower = await PowerCmd.Apply<FaithPower>(choiceContext, card.Owner.Creature, (Decimal) card.DynamicVars["FaithPower"].IntValue, card.Owner.Creature, (CardModel) card);
+            await PowerCmd.Apply<FaithPower>(choiceContext, card.Owner.Creature, (Decimal) card.DynamicVars["FaithPower"].IntValue, card.Owner.Creature, (CardModel) card);
         }
     }
     protected override void OnUpgrade()

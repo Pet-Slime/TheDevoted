@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -26,10 +26,10 @@ public class VowOfPeace() : DevotedCard(2, CardType.Skill, CardRarity.Uncommon, 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         VowOfPeace cardSource = this;
-        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        WeakPower weakPower = await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, (Decimal) cardSource.DynamicVars["WeakPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
-        VowOfPeacePower vigorPower = await PowerCmd.Apply<VowOfPeacePower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["VowOfPeacePower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, (Decimal) cardSource.DynamicVars["WeakPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<VowOfPeacePower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["VowOfPeacePower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 
 

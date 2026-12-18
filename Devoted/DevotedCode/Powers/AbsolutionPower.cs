@@ -27,8 +27,7 @@ public class AbsolutionPower : DevotedPower
         if (Owner.Player == null || !Owner.IsAlive || Amount <= 0)
             return;
         var player = Owner.Player;
-        var eligible = PileType.Hand.GetPile(player).Cards.Where(Waxed.IsPlayableWaxTarget).ToArray();
-        // Retain the stack if no eligible target exists, as in the prior target check.
+        var eligible = PileType.Hand.GetPile(player).Cards.Where(Waxed.IsValidWaxTarget).ToArray();
         if (eligible.Length == 0)
             return;
         var selected = player.RunState.Rng.CombatCardSelection.NextItem<CardModel>(eligible);

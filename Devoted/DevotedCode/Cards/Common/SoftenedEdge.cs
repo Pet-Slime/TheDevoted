@@ -26,7 +26,7 @@ namespace Devoted.DevotedCode.Cards.Common;
 [Pool(typeof(DevotedCardPool))]
 public class SoftenedEdge() : DevotedCard(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(1M), new DynamicVar("OtherWeak", 1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(1M)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromKeyword(MyCustomEnums.Waxed)];
 
@@ -37,7 +37,7 @@ public class SoftenedEdge() : DevotedCard(0, CardType.Skill, CardRarity.Common, 
         await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, DynamicVars["WeakPower"].BaseValue, Owner.Creature, this);
         if (Keywords.Contains(MyCustomEnums.Waxed) && CombatState != null)
             foreach (var enemy in CombatState.HittableEnemies.Where(c => c != cardPlay.Target).ToArray())
-                await PowerCmd.Apply<WeakPower>(choiceContext, enemy, DynamicVars["OtherWeak"].BaseValue, Owner.Creature, this);
+                await PowerCmd.Apply<WeakPower>(choiceContext, enemy, DynamicVars["WeakPower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() => DynamicVars["WeakPower"].UpgradeValueBy(1M);

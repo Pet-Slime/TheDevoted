@@ -23,7 +23,7 @@ namespace Devoted.DevotedCode.Cards.Rare;
 public class WaxenEcho() : DevotedCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9M, ValueProp.Move), new PowerVar<WaxenStrikePower>(2M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9M, ValueProp.Move), new PowerVar<WaxenEchoPower>(2M)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(MyCustomEnums.Waxed), HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
 
@@ -31,9 +31,9 @@ public class WaxenEcho() : DevotedCard(1, CardType.Attack, CardRarity.Rare, Targ
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         WaxenEcho cardSource = this;
-        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
-        WaxenStrikePower vigorPower = await PowerCmd.Apply<WaxenStrikePower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["WaxenStrikePower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitVfxNode(t => NFireBurstVfx.Create(t, 0.75f)).Execute(choiceContext);
+        await PowerCmd.Apply<WaxenEchoPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["WaxenEchoPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
 
     }
 

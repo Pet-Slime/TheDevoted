@@ -19,15 +19,15 @@ public class Atonement() : DevotedCard(3, CardType.Power, CardRarity.Rare, Targe
  
     
     
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PenanceHealPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<AtonementPower>()];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceHealPower>(2M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<AtonementPower>(2M)];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         Atonement cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        PenanceHealPower demonFormPower = await PowerCmd.Apply<PenanceHealPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["PenanceHealPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<AtonementPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["AtonementPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);

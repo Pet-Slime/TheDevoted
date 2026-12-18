@@ -45,5 +45,8 @@ public class FinalToll() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, 
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 
-    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3M);
+    protected override void OnUpgrade() {
+        DynamicVars.Damage.UpgradeValueBy(3M);
+        DynamicVars.Block.UpgradeValueBy(2M);
+    }
 }

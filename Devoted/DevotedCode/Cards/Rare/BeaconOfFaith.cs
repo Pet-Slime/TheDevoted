@@ -35,7 +35,8 @@ public class BeaconOfFaith() : DevotedCard(2, CardType.Power, CardRarity.Rare, T
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-        await PowerCmd.Apply<BeaconOfFaithPower>(choiceContext, Owner.Creature, DynamicVars["BeaconOfFaithPower"].BaseValue, Owner.Creature, this);
+        if (Owner.Creature.GetPower<BeaconOfFaithPower>() == null)
+            await PowerCmd.Apply<BeaconOfFaithPower>(choiceContext, Owner.Creature, DynamicVars["BeaconOfFaithPower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);

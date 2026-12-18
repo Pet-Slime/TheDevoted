@@ -19,6 +19,8 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 [Pool(typeof(DevotedCardPool))]
 public class FeedTheWick() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    public override bool GainsBlock => true;
+
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PenanceDrawPower>(2M), new BlockVar(7, ValueProp.Move)];
 
@@ -30,9 +32,9 @@ public class FeedTheWick() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon,
         
         await CommonActions.CardBlock(this, cardPlay);
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        PenanceDrawPower energyPower = await PowerCmd.Apply<PenanceDrawPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["PenanceDrawPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
-        CardSelectorPrefs prefs = new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1);
-        CardModel card = (await CardSelectCmd.FromHand(choiceContext, cardSource.Owner, prefs, (Func<CardModel, bool>) Waxed.IsValidWaxTarget, (AbstractModel) cardSource)).FirstOrDefault<CardModel>();
+        await PowerCmd.Apply<PenanceDrawPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["PenanceDrawPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        CardSelectorPrefs prefs = new CardSelectorPrefs(Waxed.SelectionPrompt, 1);
+        var card = (await CardSelectCmd.FromHand(choiceContext, cardSource.Owner, prefs, (Func<CardModel, bool>) Waxed.IsValidWaxTarget, (AbstractModel) cardSource)).FirstOrDefault<CardModel>();
         if (card == null)
             return;
         Waxed.Apply(card);

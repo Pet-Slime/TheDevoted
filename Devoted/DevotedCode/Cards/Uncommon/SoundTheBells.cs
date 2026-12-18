@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.ChimePowers;
@@ -18,7 +18,6 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 public class SoundTheBells() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
 
-    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.SerenityTrigger];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>

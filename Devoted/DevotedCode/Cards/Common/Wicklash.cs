@@ -28,20 +28,18 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         Wicklash cardSource = this;
-        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.Damage.BaseValue).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_blunt", tmpSfx: "blunt_attack.mp3").Execute(choiceContext);
 
-        var drawPile = PileType.Discard.GetPile(cardSource.Owner).Cards;
+        var discardPile = PileType.Discard.GetPile(cardSource.Owner).Cards;
 
-        if (drawPile.Count == 0)
+        if (discardPile.Count == 0)
             return;
 
         List<CardModel> validWaxTargets = new();
 
-        foreach (CardModel c in drawPile)
+        foreach (CardModel c in discardPile)
         {
-            if (c.Keywords.Contains(CardKeyword.Unplayable))
-                continue;
 
             if (!Waxed.IsValidWaxTarget(c))
                 continue;
@@ -59,7 +57,7 @@ public class Wicklash() : DevotedCard(1, CardType.Attack, CardRarity.Common, Tar
             choiceContext,
             items,
             cardSource.Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1)
+            new CardSelectorPrefs(Waxed.SelectionPrompt, 1)
         )).FirstOrDefault()!;
 
         if (card == null)

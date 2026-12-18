@@ -27,19 +27,7 @@ public abstract class PenanceBasePower : DevotedPower
         if (!tagged && !crusade)
             return;
 
-        Creature? target = cardPlay.Target;
-        // Preserve the previously proposed random-target behavior of the new Mournful Ringing.
-        // Do not broaden the existing self-targeting rules for other manual activation cards.
-        if (cardPlay.Card is MournfulRinging && target == Owner)
-            target = null;
-        if (RequiresEnemy)
-        {
-            if (target == null)
-                target = FindRandomEnemy(Owner);
-            if (target == null || target == Owner)
-                return;
-        }
-        await ResolveTriggers(choiceContext, target, cardPlay.Card);
+        await ResolveTriggers(choiceContext, null, cardPlay.Card, randomTarget: true);
     }
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext,
@@ -61,15 +49,7 @@ public abstract class PenanceBasePower : DevotedPower
         {
             if (power.Amount <= 0 || !owner.Powers.Contains(power))
                 continue;
-            var recipient = target;
-            if (power.RequiresEnemy)
-            {
-                if (recipient == null)
-                    recipient = FindRandomEnemy(owner);
-                if (recipient == null || owner.CombatState?.HittableEnemies.Contains(recipient) != true)
-                    continue;
-            }
-            await power.ResolveTriggers(context, recipient, source);
+            await power.ResolveTriggers(context, target, source, randomTarget: target == null);
         }
     }
 
@@ -81,24 +61,32 @@ public abstract class PenanceBasePower : DevotedPower
         return owner.Player.RunState.Rng.CombatTargets.NextItem<Creature>(enemies);
     }
 
-    private async Task ResolveTriggers(PlayerChoiceContext context, Creature? target, CardModel? source)
+    private async Task ResolveTriggers(PlayerChoiceContext context, Creature? target,
+        CardModel? source, bool randomTarget = false)
     {
         if (Owner.Player == null || Amount <= 0 || !Owner.Powers.Contains(this))
             return;
-        int triggers = Owner.GetPowerAmount<PenanceTriggerPower>() + 1;
+        int triggers = Owner.GetPowerAmount<ReckoningPower>() + 1;
         for (int i = 0; i < triggers; i++)
         {
             if (Amount <= 0 || !Owner.Powers.Contains(this))
                 break;
+            if (RequiresEnemy && (target == null || Owner.CombatState?.HittableEnemies.Contains(target) != true))
+            {
+                if (!randomTarget) break;
+                target = FindRandomEnemy(Owner);
+                if (target == null) break;
+            }
+            var recipient = Owner;
             Flash();
             await ResolveReward(context, target, source);
 
-            // Atonement: heal per individual resolution, including Judgement repeats.
-            int heal = Owner.GetPowerAmount<PenanceHealPower>();
+            // Atonement: heal per individual resolution, including Reckoning repeats.
+            int heal = Owner.GetPowerAmount<AtonementPower>();
             if (heal > 0)
                 await CreatureCmd.Heal(Owner, heal);
 
-            // Consume one Penance stack exactly as in the original Powers.
+            // Consume one Penance stack 
             bool last = Amount <= 1;
             if (last)
                 await PowerCmd.Remove(this);
@@ -106,21 +94,19 @@ public abstract class PenanceBasePower : DevotedPower
                 await PowerCmd.ModifyAmount(context, this, -1, Owner, source);
 
             // Notify only on actual reward resolution, including the final consumed stack.
-            await NotifyResolved(context, Owner);
+            await NotifyResolved(context, recipient);
             if (last)
                 break;
         }
     }
 
-    // No historical counters, global events, or stack-change heuristics. The custom
-    // mechanic knows exactly when it has resolved a reward, and notifies its consumers.
+    // Notify from the resolution itself, including the final charge removed outright.
     private static async Task NotifyResolved(PlayerChoiceContext context, Creature owner)
     {
         var state = owner.Player?.PlayerCombatState;
         if (state == null || owner.CombatState == null)
             return;
-        foreach (var card in state.AllCards.OfType<MarchOfSorrows>().ToArray())
-            card.OnPenanceResolved();
+        MarchOfSorrows.RecordResolution(state, owner.CombatState);
         if (owner.GetPower<AbsolutionPower>() is { Amount: > 0 } absolution)
             await absolution.WaxForActivation(context);
         if (owner.GetPower<AbsolutionPlusPower>() is { Amount: > 0 } absolutionPlus)

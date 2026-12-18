@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,7 +21,7 @@ public class FlameOfHope : DevotedRelic
     public override RelicRarity Rarity =>
         RelicRarity.Starter;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FaithPower>(1M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FaithPower>(2M)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FaithPower>()];
     
@@ -29,9 +29,9 @@ public class FlameOfHope : DevotedRelic
     {
         FlameOfHope relic = this;
         if (player != relic.Owner)
-            return;;
+            return;
         relic.Flash();
-        FaithPower vigorPower = await PowerCmd.Apply<FaithPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), relic.Owner.Creature, (Decimal) relic.DynamicVars["FaithPower"].IntValue, relic.Owner.Creature, (CardModel) null);
+        await PowerCmd.Apply<FaithPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), relic.Owner.Creature, (Decimal) relic.DynamicVars["FaithPower"].IntValue, relic.Owner.Creature, null);
     }
     
     public override RelicModel? GetUpgradeReplacement()

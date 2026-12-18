@@ -30,7 +30,34 @@ public class MarchOfSorrows() : DevotedCard(6, CardType.Attack, CardRarity.Uncom
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [MyCustomEnums.Toll];
 
-    internal void OnPenanceResolved() => EnergyCost.AddThisTurn(-1);
+    // Keep the count on the owner, never on a particular copy of the card.
+    private static readonly SpireField<PlayerCombatState, (int Turn, int Round, CombatSide Side, int Count)> Resolved =
+        new(() => default);
+
+    private static int CountThisTurn(PlayerCombatState state, ICombatState combat)
+    {
+        var entry = Resolved.Get(state);
+        return entry.Turn == state.TurnNumber && entry.Round == combat.RoundNumber &&
+               entry.Side == combat.CurrentSide ? entry.Count : 0;
+    }
+
+    internal static void RecordResolution(PlayerCombatState state, ICombatState combat)
+    {
+        Resolved.Set(state, (state.TurnNumber, combat.RoundNumber, combat.CurrentSide,
+            CountThisTurn(state, combat) + 1));
+        foreach (var card in state.AllCards.OfType<MarchOfSorrows>().ToArray())
+            card.InvokeEnergyCostChanged();
+    }
+
+    // Like Coda, calculate from the current turn on demand, including late and cloned cards.
+    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
+    {
+        modifiedCost = originalCost;
+        if (card != this || originalCost <= 0 || Owner.PlayerCombatState is not { } state ||
+            CombatState is not { } combat) return false;
+        modifiedCost = Math.Max(0m, originalCost - CountThisTurn(state, combat));
+        return modifiedCost != originalCost;
+    }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

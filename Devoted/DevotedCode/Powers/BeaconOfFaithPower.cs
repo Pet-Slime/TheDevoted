@@ -5,6 +5,6 @@ namespace Devoted.DevotedCode.Powers;
 public class BeaconOfFaithPower : DevotedPower
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerStackType StackType => PowerStackType.Single;
     public override bool AllowNegative => false;
 }

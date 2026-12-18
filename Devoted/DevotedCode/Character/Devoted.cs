@@ -8,8 +8,6 @@ using Devoted.DevotedCode.Relics;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
-using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace Devoted.DevotedCode.Character;
@@ -32,14 +30,14 @@ public class Devoted : PlaceholderCharacterModel
 
     public override IEnumerable<CardModel> StartingDeck =>
     [
-        ModelDb.Card<StrikeDevoted>(),
-        ModelDb.Card<StrikeDevoted>(),
-        ModelDb.Card<StrikeDevoted>(),
-        ModelDb.Card<StrikeDevoted>(),
-        ModelDb.Card<StrikeDevoted>(),
-        ModelDb.Card<DefendDevoted>(),
-        ModelDb.Card<DefendDevoted>(),
-        ModelDb.Card<DefendDevoted>(),
+        ModelDb.Card<Strike>(),
+        ModelDb.Card<Strike>(),
+        ModelDb.Card<Strike>(),
+        ModelDb.Card<Strike>(),
+        ModelDb.Card<Strike>(),
+        ModelDb.Card<Defend>(),
+        ModelDb.Card<Defend>(),
+        ModelDb.Card<Defend>(),
         ModelDb.Card<TestOfFaith>(),
         ModelDb.Card<WoundCare>()
     ];

@@ -26,7 +26,7 @@ namespace Devoted.DevotedCode.Cards.Common;
 [Pool(typeof(DevotedCardPool))]
 public class SealedStrike() : DevotedCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4M, ValueProp.Move), new BlockVar(2M, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4M, ValueProp.Move), new BlockVar(6M, ValueProp.Move)];
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 

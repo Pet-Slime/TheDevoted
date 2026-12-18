@@ -1,4 +1,4 @@
-﻿using Devoted.DevotedCode.Powers.FaithPowers;
+using Devoted.DevotedCode.Powers.FaithPowers;
 using Devoted.DevotedCode.Powers.PenancePowers;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
@@ -26,7 +26,7 @@ public class FaithPotion : DevotedPotion
     public override TargetType TargetType => TargetType.Self;
     
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FaithPower>(4M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FaithPower>(5M)];
 
     public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FaithPower>(),];
     
@@ -35,6 +35,6 @@ public class FaithPotion : DevotedPotion
         FaithPotion faithPotion = this;
         PotionModel.AssertValidForTargetedPotion(target);
         NCombatRoom.Instance?.PlaySplashVfx(target, new Color("fd2155"));
-        FaithPower faithPower = await PowerCmd.Apply<FaithPower>(choiceContext, target, faithPotion.DynamicVars["FaithPower"].BaseValue, faithPotion.Owner.Creature, (CardModel) null);
+        await PowerCmd.Apply<FaithPower>(choiceContext, target, faithPotion.DynamicVars["FaithPower"].BaseValue, faithPotion.Owner.Creature, null);
     }
 }

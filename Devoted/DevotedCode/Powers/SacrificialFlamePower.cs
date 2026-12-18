@@ -23,20 +23,20 @@ public class SacrificialFlamePower : DevotedPower
     public override PowerStackType StackType => PowerStackType.Counter;
     public override bool AllowNegative => false;
 
-    private bool _activatedThisTurn;
+    private int _triggersUsed;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(MyCustomEnums.Waxed)];
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
         if (card.Owner.Creature != Owner || !card.Keywords.Contains(MyCustomEnums.Waxed)) return;
-        if (_activatedThisTurn) return;
-        _activatedThisTurn = true;
+        if (_triggersUsed >= Amount) return;
+        _triggersUsed++;
         Flash();
         await PenanceBasePower.Trigger(choiceContext, Owner, null, card);
     }
     public override Task AfterEnergyReset(Player player)
     {
         if (player == Owner.Player)
-            _activatedThisTurn = false;
+            _triggersUsed = 0;
         return Task.CompletedTask;
     }
 }

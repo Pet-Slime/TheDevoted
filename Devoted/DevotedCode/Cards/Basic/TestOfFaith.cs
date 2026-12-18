@@ -27,7 +27,7 @@ public class TestOfFaith() : DevotedCard(1, CardType.Skill, CardRarity.Basic, Ta
     {
         TestOfFaith cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        PenanceFaithPower vigorPower = await PowerCmd.Apply<PenanceFaithPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["FaithGain"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<PenanceFaithPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["FaithGain"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 
 

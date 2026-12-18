@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Rare;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
@@ -29,12 +29,14 @@ public class ScourAndStoke() : DevotedCard(1, CardType.Attack, CardRarity.Uncomm
         CardPlay cardPlay)
     {
         ScourAndStoke card = this;
-        ArgumentNullException.ThrowIfNull((object)cardPlay.Target, "cardPlay.Target");
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         AttackCommand attackCommand = await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount(3)
             .FromCard((CardModel)card, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        PenanceRagePower vigorPower = await PowerCmd.Apply<PenanceRagePower>(choiceContext, card.Owner.Creature,
+        await PowerCmd.Apply<PenanceRagePower>(choiceContext, card.Owner.Creature,
             (Decimal)card.DynamicVars["PenanceRagePower"].IntValue, card.Owner.Creature, (CardModel)card);
+        if (IsUpgraded)
+            await CardPileCmd.Draw(choiceContext, 1m, Owner);
     }
 
     protected override void OnUpgrade() => this.DynamicVars["PenanceRagePower"].UpgradeValueBy(1M);

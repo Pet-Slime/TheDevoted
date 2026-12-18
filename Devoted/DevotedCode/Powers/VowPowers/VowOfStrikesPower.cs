@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -26,7 +26,7 @@ public class VowOfStrikesPower : DevotedPower
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         VowOfStrikesPower vow = this;
-        if (cardPlay.Card.Owner.Creature != vow.Owner || cardPlay.Card == null)
+        if (cardPlay.Card.Owner.Creature != vow.Owner || cardPlay.Card is global::Devoted.DevotedCode.Cards.Rare.VotiveStrike)
             return;
         vow.Flash();
 

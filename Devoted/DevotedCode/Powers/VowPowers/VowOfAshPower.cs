@@ -1,4 +1,4 @@
-﻿using Devoted.DevotedCode.Keywords;
+using Devoted.DevotedCode.Keywords;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -27,7 +27,7 @@ public class VowOfAshPower : DevotedPower
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         VowOfAshPower vow = this;
-        if (cardPlay.Card.Owner.Creature != vow.Owner || cardPlay.Card == null || cardPlay.Card.Tags.Contains(MyCustomEnums.VowOfAsh))
+        if (cardPlay.Card.Owner.Creature != vow.Owner || cardPlay.Card.Tags.Contains(MyCustomEnums.VowOfAsh))
             return;
         vow.Flash();
 

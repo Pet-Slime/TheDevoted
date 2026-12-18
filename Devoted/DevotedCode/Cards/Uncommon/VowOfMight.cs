@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers;
@@ -18,9 +18,9 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 public class VowOfMight() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     
-    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.VowOfStrength];    
+    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.VowOfMight];    
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(3M), new PowerVar<VowOfStrengthPower>(2M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(3M), new PowerVar<VowOfMightPower>(2M)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>(), HoverTipFactory.FromPower<StrengthPower>()];
     
@@ -29,8 +29,8 @@ public class VowOfMight() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, 
         VowOfMight cardSource = this;
         
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        VigorPower vigorPower = await PowerCmd.Apply<VigorPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["VigorPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
-        VowOfStrengthPower vowOfStrengthPower = await PowerCmd.Apply<VowOfStrengthPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["VowOfStrengthPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<VigorPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["VigorPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<VowOfMightPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["VowOfMightPower"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 
 

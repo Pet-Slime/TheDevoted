@@ -1,4 +1,4 @@
-﻿using Devoted.DevotedCode.Powers.FaithPowers;
+using Devoted.DevotedCode.Powers.FaithPowers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -23,11 +23,11 @@ public class DivineStrengthPower: DevotedPower
         PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         var player = Owner.Player;
-        if (power is not VigorPower || amount <= 0 || applier != Owner || player == null)
+        if (power is not VigorPower || amount <= 0 || power.Owner != Owner || player == null)
             return;
 
         this.Flash();
-        await PowerCmd.Apply<StrengthPower>(ctx, Owner, amount*this.Amount, applier, cardSource, true);
+        await PowerCmd.Apply<StrengthPower>(ctx, Owner, amount * Amount, Owner, cardSource, true);
 
         var delta = amount * -1;
 

@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -19,6 +19,6 @@ public class LitanyPower: DevotedPower
         if (player != power.Owner.Player)
             return;
         power.Flash();
-        FaithPower litanyPower = await PowerCmd.Apply<FaithPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), power.Owner, (Decimal) power.Amount, power.Owner, (CardModel) null);
+        await PowerCmd.Apply<FaithPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), power.Owner, (Decimal) power.Amount, power.Owner, null);
     }
 }

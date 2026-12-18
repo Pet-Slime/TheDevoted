@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.ChimePowers;
@@ -20,14 +20,16 @@ public class TollingHour() : DevotedCard(1, CardType.Skill, CardRarity.Rare, Tar
     protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.TollTriggers];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("TollTriggers", 3m)];
+    private const int TotalTolls = 4;
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DynamicVar("TollTriggers", TotalTolls), new DynamicVar("AdditionalTolls", TotalTolls - 1)];
     
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-    }
-    
+    // The shared Chime listener resolves the full count after play.
+    protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
+
     protected override void OnUpgrade()
     {
         DynamicVars["TollTriggers"].UpgradeValueBy(1m);
+        DynamicVars["AdditionalTolls"].UpgradeValueBy(1m);
     }
 }

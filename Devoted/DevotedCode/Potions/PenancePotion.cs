@@ -1,4 +1,4 @@
-﻿using Devoted.DevotedCode.Powers.FaithPowers;
+using Devoted.DevotedCode.Powers.FaithPowers;
 using Devoted.DevotedCode.Powers.PenancePowers;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
@@ -32,9 +32,9 @@ public class PenancePotion : DevotedPotion
     
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
-        PenancePotion faithPotion = this;
+        PenancePotion penancePotion = this;
         PotionModel.AssertValidForTargetedPotion(target);
         NCombatRoom.Instance?.PlaySplashVfx(target, new Color("fd2155"));
-        PenanceEnergyPower faithPower = await PowerCmd.Apply<PenanceEnergyPower>(choiceContext, target, faithPotion.DynamicVars["PenanceEnergyPower"].BaseValue, faithPotion.Owner.Creature, (CardModel) null);
+        await PowerCmd.Apply<PenanceEnergyPower>(choiceContext, target, penancePotion.DynamicVars["PenanceEnergyPower"].BaseValue, penancePotion.Owner.Creature, null);
     }
 }

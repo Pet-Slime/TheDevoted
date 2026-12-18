@@ -1,4 +1,4 @@
-﻿using Devoted.DevotedCode.Powers.FaithPowers;
+using Devoted.DevotedCode.Powers.FaithPowers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -31,18 +31,18 @@ public class VowOfPeacePower : DevotedPower
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         VowOfPeacePower vow = this;
-        if (cardPlay.Card.Owner.Creature != vow.Owner || cardPlay.Card == null)
+        if (cardPlay.Card.Owner.Creature != vow.Owner || cardPlay.Card is global::Devoted.DevotedCode.Cards.Uncommon.VowOfPeace)
             return;
         vow.Flash();
 
         if (cardPlay.Card.Type == CardType.Skill)
         {
-            Decimal num = await CreatureCmd.GainBlock(vow.Owner.Player.Creature, vow.DynamicVars.Block, cardPlay);
+            Decimal num = await CreatureCmd.GainBlock(vow.Owner, vow.DynamicVars.Block, cardPlay);
         }
         else
         {
-            ZealPower strengthPower = await PowerCmd.Apply<ZealPower>(choiceContext, vow.Owner,
-                (Decimal)vow.DynamicVars["ZealPower"].IntValue * -1, vow.Owner, (CardModel)null);
+            await PowerCmd.Apply<ZealPower>(choiceContext, vow.Owner,
+                (Decimal)vow.DynamicVars["ZealPower"].IntValue * -1, vow.Owner, null);
         }
     }
     

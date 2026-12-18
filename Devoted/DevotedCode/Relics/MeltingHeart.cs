@@ -1,4 +1,6 @@
-﻿using Devoted.DevotedCode.Powers.FaithPowers;
+using Devoted.DevotedCode.Character;
+using BaseLib.Utils;
+using Devoted.DevotedCode.Powers.FaithPowers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,7 +15,8 @@ using MegaCrit.Sts2.Core.Models.Relics;
 namespace Devoted.DevotedCode.Relics;
 
   
-public class MeltingHeart: RelicModel
+[Pool(typeof(DevotedRelicPool))]
+public class MeltingHeart : DevotedRelic
 {
     public override RelicRarity Rarity => RelicRarity.Shop;
 
@@ -27,10 +30,10 @@ public class MeltingHeart: RelicModel
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        MeltingHeart akabeko = this;
-        if (!participants.Contains<Creature>(akabeko.Owner.Creature) || akabeko.Owner.PlayerCombatState.TurnNumber > 1)
+        MeltingHeart relic = this;
+        if (!participants.Contains<Creature>(relic.Owner.Creature) || relic.Owner.PlayerCombatState?.TurnNumber != 1)
             return;
-        akabeko.Flash();
-        SlipperyPower vigorPower = await PowerCmd.Apply<SlipperyPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), akabeko.Owner.Creature, (Decimal) akabeko.DynamicVars["SlipperyPower"].IntValue, akabeko.Owner.Creature, (CardModel) null);
+        relic.Flash();
+        await PowerCmd.Apply<SlipperyPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), relic.Owner.Creature, (Decimal) relic.DynamicVars["SlipperyPower"].IntValue, relic.Owner.Creature, null);
     }
 }

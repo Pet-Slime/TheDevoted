@@ -1,14 +1,8 @@
 {
-  "DEVOTED-ZEAL.description": "Tooltip",
-  "DEVOTED-ZEAL.title": "Zeal",
-  "DEVOTED-DEVOTION.description": "Tooltip",
-  "DEVOTED-DEVOTION.title": "Devotion",
-  "DEVOTED-FAITH.description": "Tooltip",
-  "DEVOTED-FAITH.title": "Faith",
-  "DEVOTED-WAXED.description": "Card is [gold]Exhausted[/gold] after being played twice.\nA card with the [gold]Exhaust[/gold] keyword can not be [gold]Waxed[/gold].",
+  "DEVOTED-WAXED.description": "A [gold]Waxed[/gold] card is [gold]Exhausted[/gold] after being played twice. [gold]Replays[/gold] count as additional plays and finish before the card is [gold]Exhausted[/gold]. Cards with [gold]Exhaust[/gold] cannot be [gold]Waxed[/gold].",
   "DEVOTED-WAXED.title": "Wax",
   "DEVOTED-WAXED.wasCardPrefix": "Wax ",
   "DEVOTED-WAXED.wasCardPrefixMelting": "Melted Wax ",
-  "DEVOTED-TOLL.description": "After a card with [gold]Toll[/gold] is played, trigger all your [gold]Chime[/gold] effects.",
+  "DEVOTED-TOLL.description": "After you play this card, trigger all your [gold]Chime[/gold] effects.",
   "DEVOTED-TOLL.title": "Toll"
 }

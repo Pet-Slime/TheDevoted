@@ -36,10 +36,10 @@ public class BurntOffering() : DevotedCard(0, CardType.Skill, CardRarity.Uncommo
             new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1),
             (Func<CardModel, bool>)(c => c != this), this)).FirstOrDefault();
         bool wasWaxed = selected?.Keywords.Contains(MyCustomEnums.Waxed) == true;
-        if (selected != null)
-            await CardCmd.Exhaust(choiceContext, selected);
+        bool exhausted = selected != null &&
+            (await CardCmd.Exhaust(choiceContext, selected)) is { success: true };
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
-        if (wasWaxed)
+        if (wasWaxed && exhausted)
             await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
     }
 

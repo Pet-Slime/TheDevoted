@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -23,11 +23,8 @@ public class HymnOfAsh() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, 
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CalculationBaseVar(5M), new ExtraDamageVar(2M), 
     
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((Func<CardModel, Creature, Decimal>) ((card, _) =>
-        {
-            ICombatState combatState = card.CombatState;
-            return (Decimal) (combatState != null ? combatState.PlayerCreatures.Where<Creature>((Func<Creature, bool>) (c => c.IsAlive)).Sum<Creature>((Func<Creature, int>) (c => c.GetPowerAmount<ZealPower>())) : 0);
-        }))];
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(static (card, _) =>
+            card.IsMutable && card.Owner?.Creature is { } owner ? owner.GetPowerAmount<ZealPower>() : 0)];
 
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
@@ -37,7 +34,7 @@ public class HymnOfAsh() : DevotedCard(1, CardType.Attack, CardRarity.Uncommon, 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         HymnOfAsh cardSource = this;
-        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         AttackCommand attackCommand = await DamageCmd.Attack(cardSource.DynamicVars.CalculatedDamage).FromCard((CardModel) cardSource, cardPlay).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
     }
 

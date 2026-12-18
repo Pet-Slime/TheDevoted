@@ -18,7 +18,9 @@ namespace Devoted.DevotedCode.Cards.Common;
 [Pool(typeof(DevotedCardPool))]
 public class PreparedWaxing() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(9, ValueProp.Move)];
+    public override bool GainsBlock => true;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move)];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Exhaust), HoverTipFactory.FromKeyword(MyCustomEnums.Waxed)];
 
@@ -43,7 +45,7 @@ public class PreparedWaxing() : DevotedCard(1, CardType.Skill, CardRarity.Common
         foreach (CardModel c in drawPile)
         {
 
-            if (!Waxed.IsPlayableWaxTarget(c))
+            if (!Waxed.IsValidWaxTarget(c))
                 continue;
 
             validWaxTargets.Add(c);
@@ -58,7 +60,7 @@ public class PreparedWaxing() : DevotedCard(1, CardType.Skill, CardRarity.Common
             choiceContext,
             items,
             cardSource.Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1)
+            new CardSelectorPrefs(Waxed.SelectionPrompt, 1)
         )).FirstOrDefault()!;
 
         if (card == null)

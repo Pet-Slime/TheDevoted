@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
 using Devoted.DevotedCode.Powers.FaithPowers;
@@ -16,6 +16,8 @@ namespace Devoted.DevotedCode.Cards.Common;
 [Pool(typeof(DevotedCardPool))]
 public class FaithfulDefend() : DevotedCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
+    public override bool GainsBlock => true;
+
     
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];    
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("FaithGain", 2m), new BlockVar(7, ValueProp.Move)];
@@ -28,7 +30,7 @@ public class FaithfulDefend() : DevotedCard(1, CardType.Skill, CardRarity.Common
         FaithfulDefend cardSource = this;
         await CommonActions.CardBlock(this, cardPlay);
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        FaithPower vigorPower = await PowerCmd.Apply<FaithPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["FaithGain"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<FaithPower>(choiceContext, cardSource.Owner.Creature, (Decimal) cardSource.DynamicVars["FaithGain"].IntValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
 
 

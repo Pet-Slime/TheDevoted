@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers.FaithPowers;
 using Devoted.DevotedCode.Powers.PenancePowers;
@@ -25,7 +25,7 @@ public class Litany() : DevotedCard(1, CardType.Power, CardRarity.Rare, TargetTy
     {
         Litany cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        LitanyPower litanyPower = await PowerCmd.Apply<LitanyPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["LitanyPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<LitanyPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["LitanyPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);

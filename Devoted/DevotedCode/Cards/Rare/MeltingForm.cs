@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -26,7 +26,7 @@ public class MeltingForm() : DevotedCard(3, CardType.Power, CardRarity.Rare, Tar
     {
         MeltingForm cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        SlipperyPower demonFormPower = await PowerCmd.Apply<SlipperyPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["SlipperyPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<SlipperyPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["SlipperyPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     
     protected override void OnUpgrade() => this.DynamicVars["SlipperyPower"].UpgradeValueBy(1M);

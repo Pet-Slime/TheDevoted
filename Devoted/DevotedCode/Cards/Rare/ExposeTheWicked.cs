@@ -36,8 +36,14 @@ public class ExposeTheWicked() : DevotedCard(1, CardType.Skill, CardRarity.Rare,
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        var power = await PowerCmd.Apply<ExposeTheWickedPower>(choiceContext, Owner.Creature, DynamicVars["ExposeTheWickedPower"].BaseValue, Owner.Creature, this);
-        power?.Mark(cardPlay.Target);
+        var caster = Owner.Creature;
+        var target = cardPlay.Target;
+        if (target.Powers.OfType<ExposeTheWickedMarkPower>().Any(p => p.Applier == caster)) return;
+        var power = caster.GetPower<ExposeTheWickedPower>() ??
+            await PowerCmd.Apply<ExposeTheWickedPower>(choiceContext, caster,
+                DynamicVars["ExposeTheWickedPower"].BaseValue, caster, this);
+        if (power != null && await PowerCmd.Apply<ExposeTheWickedMarkPower>(choiceContext, target, 1, caster, this) != null)
+            power.Mark(target);
     }
 
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);

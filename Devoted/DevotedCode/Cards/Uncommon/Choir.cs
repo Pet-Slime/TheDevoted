@@ -27,7 +27,8 @@ public class Choir() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, Targe
     
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
 
-    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.SerenityCard];    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ChoirPower>()];
+    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.ChimeCard];    
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
     
     
@@ -36,15 +37,18 @@ public class Choir() : DevotedCard(1, CardType.Skill, CardRarity.Uncommon, Targe
     {
         Choir cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        foreach (Creature creature in cardSource.CombatState.GetTeammatesOf(cardSource.Owner.Creature).Where<Creature>((Func<Creature, bool>) (c => c != null && c != cardSource.Owner.Creature && c.IsAlive && c.IsPlayer)))
+        if (CombatState is not { } combat) return;
+        foreach (Creature creature in combat.GetTeammatesOf(cardSource.Owner.Creature).Where<Creature>((Func<Creature, bool>) (c => c != null && c != cardSource.Owner.Creature && c.IsAlive && c.IsPlayer)))
         {
             if (creature.Player == null)
                 continue;
             CardPile pile = PileType.Hand.GetPile(creature.Player);
-            CardModel card2 = creature.Player.RunState.Rng.CombatCardSelection.NextItem<CardModel>((IEnumerable<CardModel>) pile.Cards);
-            if (card2 != null)
-                CardCmd.ApplyKeyword(card2, MyCustomEnums.Toll);
-
+            var eligible = pile.Cards.Where(c => !c.Keywords.Contains(MyCustomEnums.Toll)).ToArray();
+            if (eligible.Length != 0)
+            {
+                var selected = creature.Player.RunState.Rng.CombatCardSelection.NextItem<CardModel>(eligible);
+                if (selected != null) CardCmd.ApplyKeyword(selected, MyCustomEnums.Toll);
+            }
             await PowerCmd.Apply<ChoirPower>(choiceContext, creature, 1, cardSource.Owner.Creature, (CardModel) cardSource);
 
         }

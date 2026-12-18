@@ -20,7 +20,7 @@ public class SevenStarPentacle() : DevotedCard(1, CardType.Skill, CardRarity.Anc
         HoverTipFactory.FromPower<PenanceEnergyPower>(),
         HoverTipFactory.FromPower<PenanceRagePower>(),
         HoverTipFactory.FromPower<PenanceStrengthPower>(),
-        HoverTipFactory.FromPower<PenanceWaxedPower>()
+        HoverTipFactory.FromPower<PenanceSmotherPower>()
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -33,7 +33,7 @@ public class SevenStarPentacle() : DevotedCard(1, CardType.Skill, CardRarity.Anc
         await PowerCmd.Apply<PenanceEnergyPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
         await PowerCmd.Apply<PenanceRagePower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
         await PowerCmd.Apply<PenanceStrengthPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
-        await PowerCmd.Apply<PenanceWaxedPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
+        await PowerCmd.Apply<PenanceSmotherPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() => DynamicVars["PenanceAmount"].UpgradeValueBy(4M);

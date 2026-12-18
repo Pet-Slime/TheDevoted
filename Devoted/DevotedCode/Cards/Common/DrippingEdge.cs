@@ -24,7 +24,7 @@ public class DrippingEdge() : DevotedCard(1, CardType.Attack, CardRarity.Common,
         new DamageVar(7M, ValueProp.Move),
         new CalculationBaseVar(1M),
         new CalculationExtraVar(1M),
-        new CalculatedVar("CalculatedHits").WithMultiplier((Func<CardModel, Creature, Decimal>) ((card, _) => DrippingEdge.GetStatuses(card)))
+        new CalculatedVar("CalculatedHits").WithMultiplier((Func<CardModel, Creature?, Decimal>) ((card, _) => DrippingEdge.GetStatuses(card)))
 
     
     ];

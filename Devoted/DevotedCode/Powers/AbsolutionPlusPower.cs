@@ -25,13 +25,13 @@ public class AbsolutionPlusPower : DevotedPower
         if (Owner.Player == null || !Owner.IsAlive || Amount <= 0)
             return;
         var player = Owner.Player;
-        if (!PileType.Hand.GetPile(player).Cards.Any(Waxed.IsPlayableWaxTarget))
+        if (!PileType.Hand.GetPile(player).Cards.Any(Waxed.IsValidWaxTarget))
             return;
 
-        var prefs = new CardSelectorPrefs(new LocString("powers", "DEVOTED-ABSOLUTION_PLUS_POWER.selectionPrompt"), 1);
+        var prefs = new CardSelectorPrefs(Waxed.SelectionPrompt, 1);
         var selected = (await CardSelectCmd.FromHand(context, player, prefs,
-            (Func<CardModel, bool>)Waxed.IsPlayableWaxTarget, this)).FirstOrDefault();
-        if (selected == null || !Waxed.IsPlayableWaxTarget(selected))
+            (Func<CardModel, bool>)Waxed.IsValidWaxTarget, this)).FirstOrDefault();
+        if (selected == null || !Waxed.IsValidWaxTarget(selected))
             return;
 
         Flash();

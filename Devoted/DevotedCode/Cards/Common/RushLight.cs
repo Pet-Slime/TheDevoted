@@ -17,9 +17,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Devoted.DevotedCode.Cards.Common;
 
 
-// Display name: Rushlight. Stable model ID retained.
 [Pool(typeof(DevotedCardPool))]
-public class RushLight() : DevotedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public class Rushlight() : DevotedCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9M, ValueProp.Move)];
@@ -29,14 +28,14 @@ public class RushLight() : DevotedCard(1, CardType.Attack, CardRarity.Common, Ta
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        RushLight card1 = this;
-        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(card1.DynamicVars.Damage.BaseValue).FromCard((CardModel) card1, cardPlay).Targeting(cardPlay.Target).WithHitVfxNode((Func<Creature, Node2D>) (t => (Node2D) NFireBurstVfx.Create(t, 0.75f))).Execute(choiceContext);
+        Rushlight card1 = this;
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        AttackCommand attackCommand = await DamageCmd.Attack(card1.DynamicVars.Damage.BaseValue).FromCard((CardModel) card1, cardPlay).Targeting(cardPlay.Target).WithHitVfxNode(t => NFireBurstVfx.Create(t, 0.75f)).Execute(choiceContext);
         CardPile pile = PileType.Hand.GetPile(card1.Owner);
         var validCards = pile.Cards.Where(Waxed.IsValidWaxTarget).ToList();
         if (validCards.Count == 0)
             return;
-        CardModel card2 = card1.Owner.RunState.Rng.CombatCardSelection.NextItem(validCards);
+        var card2 = card1.Owner.RunState.Rng.CombatCardSelection.NextItem(validCards);
         if (card2 == null)
             return;
         Waxed.Apply(card2);

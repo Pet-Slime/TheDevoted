@@ -1,4 +1,4 @@
-﻿using BaseLib.Utils;
+using BaseLib.Utils;
 using Devoted.DevotedCode.Cards.Rare;
 using Devoted.DevotedCode.Character;
 using Devoted.DevotedCode.Keywords;
@@ -16,22 +16,22 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 public class BellOfRetribution() : DevotedCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     
-    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.SerenityCard];    
+    protected override HashSet<CardTag> CanonicalTags => [MyCustomEnums.ChimeCard];    
     public override IEnumerable<CardKeyword> CanonicalKeywords => [ MyCustomEnums.Toll ];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChimeDamagePower>(7M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChimeRetributionPower>(7M)];
     
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)]; 
+ 
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         BellOfRetribution cardSource = this;
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
-        ChimeDamagePower demonFormPower = await PowerCmd.Apply<ChimeDamagePower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["ChimeDamagePower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<ChimeRetributionPower>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["ChimeRetributionPower"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     
     protected override void OnUpgrade()
     {
-        DynamicVars["ChimeDamagePower"].UpgradeValueBy(3m);
+        DynamicVars["ChimeRetributionPower"].UpgradeValueBy(3m);
     }
 }

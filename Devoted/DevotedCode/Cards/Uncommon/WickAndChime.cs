@@ -26,7 +26,7 @@ namespace Devoted.DevotedCode.Cards.Uncommon;
 [Pool(typeof(DevotedCardPool))]
 public class WickAndChime() : DevotedCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(2M, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3M, ValueProp.Move)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [MyCustomEnums.Toll];
 
@@ -37,10 +37,10 @@ public class WickAndChime() : DevotedCard(0, CardType.Skill, CardRarity.Uncommon
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardBlock(this, cardPlay);
-        if (!PileType.Hand.GetPile(Owner).Cards.Any(Waxed.IsPlayableWaxTarget)) return;
+        if (!PileType.Hand.GetPile(Owner).Cards.Any(Waxed.IsValidWaxTarget)) return;
         var selected = (await CardSelectCmd.FromHand(choiceContext, Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1),
-            (Func<CardModel, bool>)Waxed.IsPlayableWaxTarget, this)).FirstOrDefault();
+            new CardSelectorPrefs(Waxed.SelectionPrompt, 1),
+            (Func<CardModel, bool>)Waxed.IsValidWaxTarget, this)).FirstOrDefault();
         if (selected != null)
             Waxed.Apply(selected);
     }
